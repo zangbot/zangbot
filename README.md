@@ -85,7 +85,7 @@ A distributed automation and observability stack for MSP field operations. Local
 | UniFi Cloud API | unifi.ui.com | ✅ Live |
 | Bitwarden vault | bw CLI | ✅ Live |
 | Telegram bot | Hermes notify | ✅ Live |
-| Analytics server | analytics.zangbot.online | ✅ Live |
+| CDR analytics platform | private PoC — demo on request | ⏸ Paused |
 
 ---
 
