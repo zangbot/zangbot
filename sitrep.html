@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zangbot // Squad SITREP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f; --surface:#111118; --elev:#16161d; --border:#1e1e28; --border-h:#2a2a38;
+    --ink:#e4e4e7; --muted:#71717a; --dim:#52525b;
+    --red:#C41E3A; --red-m:rgba(196,30,58,.12);
+    --green:#22c55e; --green-m:rgba(34,197,94,.12);
+    --amber:#f59e0b; --amber-m:rgba(245,158,11,.12);
+    --blue:#3b82f6; --blue-m:rgba(59,130,246,.12);
+    --purple:#a855f7; --purple-m:rgba(168,85,247,.12);
+    --teal:#14b8a6; --teal-m:rgba(20,184,166,.12);
+    --slate:#94a3b8; --slate-m:rgba(148,163,184,.08);
+    --mono:'IBM Plex Mono',monospace; --sans:'Inter',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;padding:2rem 1.25rem 3rem}
+  .wrap{max-width:960px;margin:0 auto}
+
+  /* Header */
+  .top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.75rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)}
+  .brand{display:flex;align-items:center;gap:.7rem}
+  .logo{font-family:var(--mono);font-size:1.4rem;font-weight:600;color:var(--red)}
+  .brand-txt .t1{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+  .brand-txt .t2{font-size:1.15rem;font-weight:800;letter-spacing:-.02em}
+  .threat{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .8rem;border-radius:999px;background:var(--green-m);color:var(--green);border:1px solid rgba(34,197,94,.25)}
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .banner{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.04em;margin-bottom:1.5rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+  .banner b{color:var(--ink);font-weight:600}
+  .banner .sep{color:var(--dim)}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+
+  .unit{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s;position:relative}
+  .unit:hover{border-color:var(--border-h);transform:translateY(-2px)}
+  .bar{height:3px;width:100%}
+  .b-red{background:linear-gradient(90deg,var(--red),#ff4d6d)}
+  .b-blue{background:linear-gradient(90deg,var(--blue),#60a5fa)}
+  .b-purple{background:linear-gradient(90deg,var(--purple),#c084fc)}
+  .b-amber{background:linear-gradient(90deg,var(--amber),#fbbf24)}
+  .b-slate{background:linear-gradient(90deg,var(--slate),#e2e8f0)}
+  .b-teal{background:linear-gradient(90deg,var(--teal),#5eead4)}
+  .b-green{background:linear-gradient(90deg,var(--green),#4ade80)}
+
+  .body{padding:1.1rem 1.15rem 1.2rem}
+  .head{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.85rem}
+  .ava{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+  .a-red{background:var(--red-m);border:1px solid rgba(196,30,58,.2)}
+  .a-blue{background:var(--blue-m);border:1px solid rgba(59,130,246,.2)}
+  .a-purple{background:var(--purple-m);border:1px solid rgba(168,85,247,.2)}
+  .a-amber{background:var(--amber-m);border:1px solid rgba(245,158,11,.2)}
+  .a-slate{background:var(--slate-m);border:1px solid rgba(148,163,184,.15)}
+  .a-teal{background:var(--teal-m);border:1px solid rgba(20,184,166,.2)}
+  .a-green{background:var(--green-m);border:1px solid rgba(34,197,94,.2)}
+
+  .id{flex:1;min-width:0}
+  .codename{font-family:var(--mono);font-size:.6rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin-bottom:.15rem}
+  .name{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+  .role{font-size:.72rem;color:var(--muted);font-weight:500}
+
+  .stat{font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.22rem .5rem;border-radius:999px;white-space:nowrap;display:inline-flex;align-items:center;gap:.3rem;flex-shrink:0}
+  .s-live{background:var(--green-m);color:var(--green)}
+  .s-deploy{background:var(--blue-m);color:var(--blue)}
+  .s-rebuild{background:var(--amber-m);color:var(--amber)}
+  .s-kit{background:var(--green-m);color:var(--green)}
+  .s-plan{background:var(--elev);color:var(--muted);border:1px solid var(--border)}
+  .s-down{background:var(--red-m);color:var(--red)}
+  .sdot{width:5px;height:5px;border-radius:50%;background:currentColor}
+  .s-live .sdot,.s-deploy .sdot{animation:pulse 2s infinite}
+
+  .flavor{font-style:italic;font-size:.78rem;color:var(--muted);border-left:2px solid var(--border);padding-left:.7rem;margin-bottom:.85rem;line-height:1.5}
+
+  .meta{display:flex;flex-wrap:wrap;gap:.3rem}
+  .chip{font-family:var(--mono);font-size:.56rem;padding:.16rem .42rem;border-radius:4px;background:var(--elev);border:1px solid var(--border);color:var(--dim)}
+
+  .footer{margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+  .sig{font-family:var(--mono);font-size:.66rem;color:var(--dim);letter-spacing:.04em}
+  .sig b{color:var(--red)}
+  .kanji{font-family:var(--mono);font-size:.8rem;color:var(--dim);letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo">基</div>
+      <div class="brand-txt">
+        <div class="t1">Zangbot Command</div>
+        <div class="t2">Squad SITREP</div>
+      </div>
+    </div>
+    <div class="threat"><span class="dot"></span>Threat Level: Low</div>
+  </div>
+
+  <div class="banner">
+    <span>MISSION:</span><b>Field Ops Readiness</b>
+    <span class="sep">//</span><span>NODES ONLINE:</span><b>5 / 8</b>
+    <span class="sep">//</span><span>SECTOR:</span><b>Las Vegas, NV</b>
+  </div>
+
+  <div class="grid">
+
+    <!-- Zangetsu -->
+    <div class="unit">
+      <div class="bar b-red"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-red">⚔️</div>
+          <div class="id">
+            <div class="codename">Commander</div>
+            <div class="name">Zangetsu</div>
+            <div class="role">Founder · The Will Behind the Blade</div>
+          </div>
+          <span class="stat s-live"><span class="sdot"></span>Active</span>
+        </div>
+        <div class="flavor">"I don't just fix your network. I understand it better than you do — in about 40 minutes."</div>
+        <div class="meta"><span class="chip">UniFi</span><span class="chip">Vodia</span><span class="chip">Python</span><span class="chip">PUBG</span></div>
+      </div>
+    </div>
+
+    <!-- zanmac-01 -->
+    <div class="unit">
+      <div class="bar b-red"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-red">🖥️</div>
+          <div class="id">
+            <div class="codename">zanmac-01 · The Old Man</div>
+            <div class="name">Yamamoto</div>
+            <div class="role">Command Center · Primary Inference</div>
+          </div>
+          <span class="stat s-live"><span class="sdot"></span>Live</span>
+        </div>
+        <div class="flavor">"Everything routes through me. Nothing happens without my knowledge."</div>
+        <div class="meta"><span class="chip">M5 Max 64GB</span><span class="chip">Ollama</span><span class="chip">Hermes</span></div>
+      </div>
+    </div>
+
+    <!-- zangpachi -->
+    <div class="unit">
+      <div class="bar b-blue"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-blue">🥷</div>
+          <div class="id">
+            <div class="codename">zangpachi · The Fighter</div>
+            <div class="name">Kenpachi</div>
+            <div class="role">Field Ops · First Through the Door</div>
+          </div>
+          <span class="stat s-deploy"><span class="sdot"></span>Deploying</span>
+        </div>
+        <div class="flavor">"Point me at the network. I'll tell you everything wrong with it before your coffee's done."</div>
+        <div class="meta"><span class="chip">Pi 5 8GB</span><span class="chip">Pironman</span><span class="chip">500GB NVMe</span><span class="chip">phi3</span></div>
+      </div>
+    </div>
+
+    <!-- zangagotchi -->
+    <div class="unit">
+      <div class="bar b-purple"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-purple">👾</div>
+          <div class="id">
+            <div class="codename">zangagotchi · The Shadow</div>
+            <div class="name">Yoruichi</div>
+            <div class="role">Wi-Fi Recon · Passive Hunter</div>
+          </div>
+          <span class="stat s-rebuild"><span class="sdot"></span>Rebuilding</span>
+        </div>
+        <div class="flavor">"You won't notice me. That's the point."</div>
+        <div class="meta"><span class="chip">Pi Zero 2W</span><span class="chip">e-Paper</span><span class="chip">hashcat</span></div>
+      </div>
+    </div>
+
+    <!-- Flipper -->
+    <div class="unit">
+      <div class="bar b-amber"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-amber">🐬</div>
+          <div class="id">
+            <div class="codename">Flipper Zero · The Shopkeeper</div>
+            <div class="name">Urahara</div>
+            <div class="role">Physical Security · Multi-Tool</div>
+          </div>
+          <span class="stat s-kit"><span class="sdot"></span>In Kit</span>
+        </div>
+        <div class="flavor">"I might look like a toy. I'm not a toy."</div>
+        <div class="meta"><span class="chip">sub-GHz</span><span class="chip">NFC</span><span class="chip">IR</span><span class="chip">BadUSB</span></div>
+      </div>
+    </div>
+
+    <!-- Travel Router -->
+    <div class="unit">
+      <div class="bar b-slate"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-slate">📡</div>
+          <div class="id">
+            <div class="codename">Travel Router · The Bridge</div>
+            <div class="name">Rukia</div>
+            <div class="role">Field Network · VPN Home</div>
+          </div>
+          <span class="stat s-kit"><span class="sdot"></span>In Kit</span>
+        </div>
+        <div class="flavor">"I keep the connection home. Everything flows through me."</div>
+        <div class="meta"><span class="chip">UniFi Travel</span><span class="chip">VPN</span><span class="chip">client sep</span></div>
+      </div>
+    </div>
+
+    <!-- VPS -->
+    <div class="unit">
+      <div class="bar b-teal"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-teal">☁️</div>
+          <div class="id">
+            <div class="codename">Hostinger VPS · The Lieutenant</div>
+            <div class="name">Renji</div>
+            <div class="role">Always-On Router · Webhook Hub</div>
+          </div>
+          <span class="stat s-down"><span class="sdot"></span>Down</span>
+        </div>
+        <div class="flavor">"Not the most powerful, but I never go down. Someone has to keep things running."</div>
+        <div class="meta"><span class="chip">72.62.97.23</span><span class="chip">FastAPI</span><span class="chip">systemd</span></div>
+      </div>
+    </div>
+
+    <!-- LoRa -->
+    <div class="unit">
+      <div class="bar b-purple"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-purple">🔭</div>
+          <div class="id">
+            <div class="codename">LoRa Mesh · The Visionary</div>
+            <div class="name">Aizen</div>
+            <div class="role">Sensor Mesh · Long-Range Comms</div>
+          </div>
+          <span class="stat s-plan"><span class="sdot"></span>Coming</span>
+        </div>
+        <div class="flavor">"I work where no one else can reach. Distance is just a number."</div>
+        <div class="meta"><span class="chip">Wio Tracker</span><span class="chip">Meshtastic</span><span class="chip">MQTT</span></div>
+      </div>
+    </div>
+
+    <!-- zanglap -->
+    <div class="unit">
+      <div class="bar b-green"></div>
+      <div class="body">
+        <div class="head">
+          <div class="ava a-green">💻</div>
+          <div class="id">
+            <div class="codename">zanglap-10124 · The Substitute</div>
+            <div class="name">Ichigo</div>
+            <div class="role">Work Laptop · Human Interface</div>
+          </div>
+          <span class="stat s-kit"><span class="sdot"></span>Active</span>
+        </div>
+        <div class="flavor">"I'm the one holding the keyboard. Someone has to talk to the clients."</div>
+        <div class="meta"><span class="chip">ASUS TUF</span><span class="chip">Ryzen 7</span><span class="chip">Win+Linux</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="sig">ZANGBOT <b>//</b> SQUAD SITREP <b>//</b> zangbot.net</div>
+    <div class="kanji">斬月 · 斬八 · 斬魂術</div>
+  </div>
+
+</div>
+</body>
+</html>
