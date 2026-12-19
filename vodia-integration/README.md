@@ -20,7 +20,7 @@ zip -r zangbot-integration-v1.0.0.zip manifest.json backend.js ui.html
 
 ### 2. Upload to Vodia
 
-1. Log into Vodia admin panel: `https://lab.getqts.com/`
+1. Log into Vodia admin panel: `https://your-vodia-lab-host/`
 2. Go to: **Settings → System → Integrations**
 3. Click: **Import** or **Upload Integration**
 4. Select: `zangbot-integration-v1.0.0.zip`

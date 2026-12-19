@@ -34,7 +34,7 @@
 - **Use case:** Multiple sites, SaaS model, no local controller
 - **Limitation:** Requires cloud account, online only
 
-**Decision for Zangbot:** Start with local (lab.getqts.com if available), migrate to cloud API for scale.
+**Decision for Zangbot:** Start with local (local lab controller if available), migrate to cloud API for scale.
 
 ---
 

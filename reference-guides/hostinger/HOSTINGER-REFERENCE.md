@@ -4,7 +4,7 @@
 **VPS Plan:** KVM 2 (Startup)  
 **Last Updated:** 2026-09-18  
 **Update Interval:** Monthly  
-**Host:** srv1969889.hstgr.cloud (IP: 72.62.97.23)
+**Host:** YOUR_VPS_HOSTNAME.hstgr.cloud (IP: YOUR_VPS_IP)
 
 ---
 
@@ -12,8 +12,8 @@
 
 | Aspect | Value |
 |--------|-------|
-| **Hostname** | srv1969889.hstgr.cloud |
-| **IP Address** | 72.62.97.23 |
+| **Hostname** | YOUR_VPS_HOSTNAME.hstgr.cloud |
+| **IP Address** | YOUR_VPS_IP |
 | **SSH Port** | 22 |
 | **Root User** | root |
 | **Credentials** | Bitwarden + `~/.hermes/default/vault/hostinger-vps.json` |
@@ -26,16 +26,16 @@
 
 ### Connect
 ```bash
-ssh root@72.62.97.23
+ssh root@YOUR_VPS_IP
 ```
 
 Or via hostname:
 ```bash
-ssh root@srv1969889.hstgr.cloud
+ssh root@YOUR_VPS_HOSTNAME.hstgr.cloud
 ```
 
 ### Credentials Location
-- Primary: Bitwarden (`Hostinger VPS (srv1969889)`)
+- Primary: Bitwarden (`Hostinger VPS`)
 - Backup: `~/.hermes/default/vault/hostinger-vps.json`
 
 ### SSH Key Management
@@ -48,7 +48,7 @@ ssh root@srv1969889.hstgr.cloud
 
 ### Method 1: SCP (Recommended)
 ```bash
-scp -P 22 local_file root@72.62.97.23:/path/on/vps
+scp -P 22 local_file root@YOUR_VPS_IP:/path/on/vps
 ```
 
 ### Method 2: Base64 (Workaround for SSH-RSA Issues)
@@ -68,7 +68,7 @@ chmod 755 /opt/vodia-bot/vodia_bot.py
 
 ### Method 3: Direct Paste via SSH
 ```bash
-ssh root@72.62.97.23 'cat > /opt/vodia-bot/filename.py << EOF
+ssh root@YOUR_VPS_IP 'cat > /opt/vodia-bot/filename.py << EOF
 <paste file content>
 EOF'
 ```
@@ -144,7 +144,7 @@ RestartSec=10
 StandardOutput=journal
 StandardError=journal
 
-Environment="VODIA_HOST=lab.getqts.com"
+Environment="VODIA_HOST=lab.example.com"
 Environment="VODIA_USER=QTS Lab"
 EnvironmentFile=/opt/vodia-bot/.env
 
@@ -298,7 +298,7 @@ journalctl -u vodia-bot -n 100  # Last 100 lines
 **Cause:** Vodia API unreachable or credentials invalid.
 
 **Fix:**
-1. Check Vodia is reachable: `curl -k https://lab.getqts.com/rest/system/session`
+1. Check Vodia is reachable: `curl -k https://lab.example.com/rest/system/session`
 2. Check credentials in `.env` file
 3. Check bot logs: `journalctl -u vodia-bot -f`
 
@@ -334,7 +334,7 @@ systemctl restart vodia-bot
 
 ## cPanel Access (Optional)
 
-**URL:** https://srv1969889.hstgr.cloud:2083 or https://72.62.97.23:2083
+**URL:** https://YOUR_VPS_HOSTNAME.hstgr.cloud:2083 or https://YOUR_VPS_IP:2083
 
 **Login:** root / (password from Bitwarden)
 

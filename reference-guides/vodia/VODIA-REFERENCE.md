@@ -12,7 +12,7 @@
 | Aspect | Value |
 |--------|-------|
 | **Protocol** | HTTPS REST API |
-| **Base URL** | `https://lab.getqts.com/rest` |
+| **Base URL** | `https://lab.example.com/rest` |
 | **Auth** | HTTP Basic Auth (stateless) |
 | **Format** | JSON request/response |
 | **Rate Limit** | None documented |
@@ -25,7 +25,7 @@
 ### HTTP Basic Auth (Preferred)
 
 ```bash
-curl -u username:password https://lab.getqts.com/rest/endpoint
+curl -u username:password https://lab.example.com/rest/endpoint
 ```
 
 **Credentials stored in:**
@@ -37,14 +37,14 @@ curl -u username:password https://lab.getqts.com/rest/endpoint
 | Scope | Username | Example |
 |-------|----------|---------|
 | System | `admin` | `admin:password` |
-| Domain | `admin@domain` | `admin@lab.getqts.com:password` |
-| User | `ext@domain` | `1001@lab.getqts.com:password` |
+| Domain | `admin@domain` | `admin@lab.example.com:password` |
+| User | `ext@domain` | `1001@lab.example.com:password` |
 
 ### Pre-Flight Verification
 
 Before any operation:
 ```bash
-curl -k -u admin:PASSWORD https://lab.getqts.com/rest/system/session
+curl -k -u admin:PASSWORD https://lab.example.com/rest/system/session
 ```
 
 Expected: HTTP 200 with JSON. If 403: API access not enabled in Vodia web UI.
@@ -61,7 +61,7 @@ Response: Array of domain objects
 ```
 
 **Common domains:**
-- `lab.getqts.com` (Lab/Test)
+- `lab.example.com` (Lab/Test)
 - `houseoflaw.clearvoipusa.com` (House of Law)
 
 ---
@@ -237,7 +237,7 @@ Create via `POST /addacc` with `type` field:
 **Cause:** API access not enabled for the admin account.
 
 **Fix:**
-1. Log into Vodia web UI (https://lab.getqts.com)
+1. Log into Vodia web UI (https://lab.example.com)
 2. Settings → System → Administrators
 3. Find account (e.g., "QTS Lab")
 4. Check "Enable API Access"
@@ -325,7 +325,7 @@ Common parameters when configuring ring groups via `PUT /user_settings/{rg}`:
 ## Official Documentation
 
 - **Vodia API Reference:** https://doc.vodia.com/api-reference (authoritative spec, version-specific)
-- **Vodia Web UI:** https://lab.getqts.com (live system)
+- **Vodia Web UI:** https://lab.example.com (live system)
 - **Related Skills:** vodia-rest-api-testing, vodia-bot-automation
 
 ---

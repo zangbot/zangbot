@@ -27,8 +27,8 @@
 
 | Item | Type | Origin | Purpose | Status |
 |------|------|--------|---------|--------|
-| Vodia PBX (QTS Lab) lab.getqts.com | Login | Manual | PBX automation API | ✅ Active |
-| Hostinger VPS (srv1969889) | Login | Manual | Cloud bot deployment | ✅ Active |
+| Vodia PBX (Client Lab) | Login | Manual | PBX automation API | ✅ Active |
+| Hostinger VPS | Login | Manual | Cloud bot deployment | ✅ Active |
 | GitHub (zangetsu-io) | Login | Manual | Portfolio repo | ✅ Active |
 | Telegram Bot (Zangbot) | Note | Manual | Approval notifications | ✅ Active |
 | UniFi Cloud API Key | Note | Pending | Network automation | 🔄 TBD |
@@ -49,14 +49,14 @@ Notes: Additional config, API endpoints, etc.
 
 **Example: Vodia**
 ```
-Title: Vodia PBX (QTS Lab) lab.getqts.com
+Title: Vodia PBX (Client Lab)
 Username: QTS Lab
 Password: [secure]
-URL: https://lab.getqts.com
+URL: https://lab.example.com
 Notes: 
   - API endpoint: /rest/
   - Auth: HTTP Basic Auth
-  - Domain: lab.getqts.com
+  - Domain: lab.example.com
   - API Enabled: Yes
 ```
 

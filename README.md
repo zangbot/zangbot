@@ -81,7 +81,7 @@ A distributed automation and observability stack for MSP field operations. Local
 | Ollama inference | localhost:11434 | ✅ Live |
 | Hostinger VPS SSH | 72.62.97.23 | ✅ Live |
 | Zangbot FastAPI router | 72.62.97.23:8001 | ✅ Live |
-| Vodia PBX REST API | lab.getqts.com | ✅ Live |
+| Vodia PBX REST API | client lab env | ✅ Live |
 | UniFi Cloud API | unifi.ui.com | ✅ Live |
 | Bitwarden vault | bw CLI | ✅ Live |
 | Telegram bot | Hermes notify | ✅ Live |

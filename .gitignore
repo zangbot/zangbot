@@ -57,3 +57,11 @@ ZANGBOT-SESSION-CONTEXT.md
 *-session-context*
 security_audit_report.json
 
+
+# === 2026-12-19 audit: internal ops data stays out of public repo ===
+vps-backup/
+scans/
+handshakes/
+*.pcap
+PHASE1-CREDENTIALS.md
+audit-results.json

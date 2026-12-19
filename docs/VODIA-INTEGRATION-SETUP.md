@@ -41,7 +41,7 @@ Zangbot Router expects:
 
 ## Setup Steps (Web UI)
 
-1. **Log into Vodia admin panel** at `https://lab.getqts.com/` (or your host)
+1. **Log into Vodia admin panel** at `https://your-vodia-lab-host/` (or your host)
 2. Go to **Settings** → **System** → **Integrations**
 3. Click **Add Integration** or **New**
 4. Fill in:
@@ -81,8 +81,8 @@ If Vodia v70 supports integration configuration via API (check official docs):
 
 ```bash
 curl -X POST \
-  -u admin@lab.getqts.com:PASSWORD \
-  https://lab.getqts.com/rest/system/integration \
+  -u admin@your-vodia-lab-host:PASSWORD \
+  https://your-vodia-lab-host/rest/system/integration \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Zangbot Infrastructure Router",
